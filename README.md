@@ -153,6 +153,12 @@ pt_verify_connectivity {"from_device":"PC3","to_ip":"10.12.20.10"}
 pt_web_browser {"device":"PC3","url":"http://10.12.20.10","timeout":4}
 ```
 
+### Rebuild the editable diagram
+
+The saved project already has a handover story, three regional columns and a direct-versus-transit AS-path diagram. On a **fresh deployment only**, load [presentation.json](presentation.json). Pass its `description` to `pt_project_metadata`, then pass each object in `notes` directly to `pt_add_note` in order. Keep the HTML intact. The diagram labels the supplied ASNs and networks; update it together with the probes if you change them.
+
+Layout inspiration: [routing domains in Packet Tracer](https://github.com/rohaan2802/CiscoPacket_Topology/blob/HEAD/assets/diagrams/reference-topology.png) and [traffic-path diagrams](https://github.com/dretcanu/enterprise-campus-network-design/blob/HEAD/diagrams/nat-routing-flow.png).
+
 ### Persistence and scope
 
 After all normal checks pass, call `pt_cli` with `commands=["enable","write memory"]` on R1, R2, R3, R4, R5, R6, SW1, SW2, SW3, SW4, SW5, SW6. Require IOS confirmation. Save with `pt_save_project(filename="lab.pkt", directory=<new absolute directory>, overwrite=false)`, check its nonzero size, then `pt_open_project(path=<absolute saved file>)`. Advance time, repeat the inventory and normal probes without setup, and capture `pt_screenshot(filename="netlab-12-global-bgp")`. Verify project identity before restoring the clean baseline.
