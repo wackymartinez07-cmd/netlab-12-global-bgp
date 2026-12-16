@@ -1,0 +1,1502 @@
+{
+  "lab": "netlab-12-global-bgp",
+  "packetTracer": "9.0.1.0858",
+  "sha256": {
+    "build/plan.json": "9d171149c3ebb2011e60a09321ac417897d90ad55019ad6e665a836c5bd464d2",
+    "lab.pkt": "1d2ff165b702bce3e386965254cde991f2df31578574ae0808dbcdfaa4549a73",
+    "evidence/topology.png": "cfbb7dff694801f4e98e88ffe5ed3487e4cdd245174273924ad167a9b2d4d00a"
+  },
+  "packetBytes": 118579,
+  "devices": 18,
+  "links": 18,
+  "offline": {
+    "negativeTestsPassed": 8,
+    "secondBuildChanged": 0,
+    "validatorErrors": 0,
+    "validatorWarnings": 0
+  },
+  "checks": [
+    {
+      "phase": "baseline",
+      "name": "inventory and health",
+      "source": "PTBuilder",
+      "destination": "logical workspace",
+      "expectation": "exact models, cables and port pairs; no unexpected address drift, duplicate IPs or failed links",
+      "actual": {
+        "devices": 18,
+        "links": 18,
+        "implicitPowerDevices": 2,
+        "ignoredPowerObjects": [
+          "Power Distribution Device0",
+          "Power Distribution Device1"
+        ],
+        "matchedPortPairs": 18,
+        "addressDifferences": [],
+        "unnumbered": [],
+        "downLinks": [],
+        "duplicateIPs": {}
+      },
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "eBGP peers, selected paths and installed routes",
+      "source": "R1",
+      "destination": "regional LANs",
+      "expectation": "two peers, two local networks, four directly learned remote /24s",
+      "actual": {
+        "summary": [
+          {
+            "neighbor": "10.12.250.2",
+            "as": "65002",
+            "stateOrReceived": "4"
+          },
+          {
+            "neighbor": "10.12.250.9",
+            "as": "65003",
+            "stateOrReceived": "4"
+          }
+        ],
+        "best": [
+          {
+            "prefix": "10.12.10.0/24",
+            "hop": "0.0.0.0",
+            "path": "65001"
+          },
+          {
+            "prefix": "10.12.20.0/24",
+            "hop": "0.0.0.0",
+            "path": "65001"
+          },
+          {
+            "prefix": "10.12.30.0/24",
+            "hop": "10.12.250.2",
+            "path": "65002"
+          },
+          {
+            "prefix": "10.12.40.0/24",
+            "hop": "10.12.250.2",
+            "path": "65002"
+          },
+          {
+            "prefix": "10.12.50.0/24",
+            "hop": "10.12.250.9",
+            "path": "65003"
+          },
+          {
+            "prefix": "10.12.60.0/24",
+            "hop": "10.12.250.9",
+            "path": "65003"
+          }
+        ],
+        "routes": [
+          [
+            "10.12.30.0/24",
+            "10.12.250.2"
+          ],
+          [
+            "10.12.40.0/24",
+            "10.12.250.2"
+          ],
+          [
+            "10.12.50.0/24",
+            "10.12.250.9"
+          ],
+          [
+            "10.12.60.0/24",
+            "10.12.250.9"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "eBGP peers, selected paths and installed routes",
+      "source": "R2",
+      "destination": "regional LANs",
+      "expectation": "two peers, two local networks, four directly learned remote /24s",
+      "actual": {
+        "summary": [
+          {
+            "neighbor": "10.12.250.1",
+            "as": "65001",
+            "stateOrReceived": "4"
+          },
+          {
+            "neighbor": "10.12.250.6",
+            "as": "65003",
+            "stateOrReceived": "4"
+          }
+        ],
+        "best": [
+          {
+            "prefix": "10.12.10.0/24",
+            "hop": "10.12.250.1",
+            "path": "65001"
+          },
+          {
+            "prefix": "10.12.20.0/24",
+            "hop": "10.12.250.1",
+            "path": "65001"
+          },
+          {
+            "prefix": "10.12.30.0/24",
+            "hop": "0.0.0.0",
+            "path": "65002"
+          },
+          {
+            "prefix": "10.12.40.0/24",
+            "hop": "0.0.0.0",
+            "path": "65002"
+          },
+          {
+            "prefix": "10.12.50.0/24",
+            "hop": "10.12.250.6",
+            "path": "65003"
+          },
+          {
+            "prefix": "10.12.60.0/24",
+            "hop": "10.12.250.6",
+            "path": "65003"
+          }
+        ],
+        "routes": [
+          [
+            "10.12.10.0/24",
+            "10.12.250.1"
+          ],
+          [
+            "10.12.20.0/24",
+            "10.12.250.1"
+          ],
+          [
+            "10.12.50.0/24",
+            "10.12.250.6"
+          ],
+          [
+            "10.12.60.0/24",
+            "10.12.250.6"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "eBGP peers, selected paths and installed routes",
+      "source": "R3",
+      "destination": "regional LANs",
+      "expectation": "two peers, two local networks, four directly learned remote /24s",
+      "actual": {
+        "summary": [
+          {
+            "neighbor": "10.12.250.5",
+            "as": "65002",
+            "stateOrReceived": "4"
+          },
+          {
+            "neighbor": "10.12.250.10",
+            "as": "65001",
+            "stateOrReceived": "4"
+          }
+        ],
+        "best": [
+          {
+            "prefix": "10.12.10.0/24",
+            "hop": "10.12.250.10",
+            "path": "65001"
+          },
+          {
+            "prefix": "10.12.20.0/24",
+            "hop": "10.12.250.10",
+            "path": "65001"
+          },
+          {
+            "prefix": "10.12.30.0/24",
+            "hop": "10.12.250.5",
+            "path": "65002"
+          },
+          {
+            "prefix": "10.12.40.0/24",
+            "hop": "10.12.250.5",
+            "path": "65002"
+          },
+          {
+            "prefix": "10.12.50.0/24",
+            "hop": "0.0.0.0",
+            "path": "65003"
+          },
+          {
+            "prefix": "10.12.60.0/24",
+            "hop": "0.0.0.0",
+            "path": "65003"
+          }
+        ],
+        "routes": [
+          [
+            "10.12.10.0/24",
+            "10.12.250.10"
+          ],
+          [
+            "10.12.20.0/24",
+            "10.12.250.10"
+          ],
+          [
+            "10.12.30.0/24",
+            "10.12.250.5"
+          ],
+          [
+            "10.12.40.0/24",
+            "10.12.250.5"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "selected routes",
+      "source": "R4",
+      "destination": "IPv4 RIB",
+      "expectation": [
+        {
+          "prefix": "0.0.0.0/0",
+          "next_hop": "10.12.250.13"
+        }
+      ],
+      "actual": [
+        {
+          "prefix": "0.0.0.0/0",
+          "protocol": "S",
+          "protocol_name": "static",
+          "next_hop": "10.12.250.13",
+          "interface": null,
+          "admin_distance": 1,
+          "metric": 0
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "selected routes",
+      "source": "R5",
+      "destination": "IPv4 RIB",
+      "expectation": [
+        {
+          "prefix": "0.0.0.0/0",
+          "next_hop": "10.12.250.17"
+        }
+      ],
+      "actual": [
+        {
+          "prefix": "0.0.0.0/0",
+          "protocol": "S",
+          "protocol_name": "static",
+          "next_hop": "10.12.250.17",
+          "interface": null,
+          "admin_distance": 1,
+          "metric": 0
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "selected routes",
+      "source": "R6",
+      "destination": "IPv4 RIB",
+      "expectation": [
+        {
+          "prefix": "0.0.0.0/0",
+          "next_hop": "10.12.250.21"
+        }
+      ],
+      "actual": [
+        {
+          "prefix": "0.0.0.0/0",
+          "protocol": "S",
+          "protocol_name": "static",
+          "next_hop": "10.12.250.21",
+          "interface": null,
+          "admin_distance": 1,
+          "metric": 0
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "ICMP",
+      "source": "PC1",
+      "destination": "10.12.40.10",
+      "expectation": "echo replies",
+      "actual": "PC1 → 10.12.40.10: CONNECTIVITY OK\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss),",
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "HTTP",
+      "source": "PC1",
+      "destination": "http://10.12.40.10",
+      "expectation": "retrieve netlab-12-SRV2",
+      "actual": {
+        "url": "http://10.12.40.10",
+        "text": "netlab-12-SRV2",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "ICMP",
+      "source": "PC2",
+      "destination": "10.12.60.10",
+      "expectation": "echo replies",
+      "actual": "PC2 → 10.12.60.10: CONNECTIVITY OK\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss),",
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "HTTP",
+      "source": "PC2",
+      "destination": "http://10.12.60.10",
+      "expectation": "retrieve netlab-12-SRV3",
+      "actual": {
+        "url": "http://10.12.60.10",
+        "text": "netlab-12-SRV3",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "ICMP",
+      "source": "PC3",
+      "destination": "10.12.20.10",
+      "expectation": "echo replies",
+      "actual": "PC3 → 10.12.20.10: CONNECTIVITY OK\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss),",
+      "pass": true
+    },
+    {
+      "phase": "baseline",
+      "name": "HTTP",
+      "source": "PC3",
+      "destination": "http://10.12.20.10",
+      "expectation": "retrieve netlab-12-SRV1",
+      "actual": {
+        "url": "http://10.12.20.10",
+        "text": "netlab-12-SRV1",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "fault",
+      "name": "interface state",
+      "source": "R1",
+      "destination": "GigabitEthernet0/0",
+      "expectation": "administratively down",
+      "actual": [
+        "GigabitEthernet0/0     10.12.250.1     YES manual administratively down down "
+      ],
+      "pass": true
+    },
+    {
+      "phase": "fault",
+      "name": "eBGP peers, selected paths and installed routes",
+      "source": "R1",
+      "destination": "regional LANs",
+      "expectation": "four remote /24s, New York–London via Tokyo",
+      "actual": {
+        "summary": [
+          {
+            "neighbor": "10.12.250.2",
+            "as": "65002",
+            "stateOrReceived": "4"
+          },
+          {
+            "neighbor": "10.12.250.9",
+            "as": "65003",
+            "stateOrReceived": "4"
+          }
+        ],
+        "best": [
+          {
+            "prefix": "10.12.10.0/24",
+            "hop": "0.0.0.0",
+            "path": "65001"
+          },
+          {
+            "prefix": "10.12.20.0/24",
+            "hop": "0.0.0.0",
+            "path": "65001"
+          },
+          {
+            "prefix": "10.12.30.0/24",
+            "hop": "10.12.250.9",
+            "path": "65003 65002"
+          },
+          {
+            "prefix": "10.12.40.0/24",
+            "hop": "10.12.250.9",
+            "path": "65003 65002"
+          },
+          {
+            "prefix": "10.12.50.0/24",
+            "hop": "10.12.250.9",
+            "path": "65003"
+          },
+          {
+            "prefix": "10.12.60.0/24",
+            "hop": "10.12.250.9",
+            "path": "65003"
+          }
+        ],
+        "routes": [
+          [
+            "10.12.30.0/24",
+            "10.12.250.9"
+          ],
+          [
+            "10.12.40.0/24",
+            "10.12.250.9"
+          ],
+          [
+            "10.12.50.0/24",
+            "10.12.250.9"
+          ],
+          [
+            "10.12.60.0/24",
+            "10.12.250.9"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "fault",
+      "name": "eBGP peers, selected paths and installed routes",
+      "source": "R2",
+      "destination": "regional LANs",
+      "expectation": "four remote /24s, New York–London via Tokyo",
+      "actual": {
+        "summary": [
+          {
+            "neighbor": "10.12.250.1",
+            "as": "65001",
+            "stateOrReceived": "4"
+          },
+          {
+            "neighbor": "10.12.250.6",
+            "as": "65003",
+            "stateOrReceived": "4"
+          }
+        ],
+        "best": [
+          {
+            "prefix": "10.12.10.0/24",
+            "hop": "10.12.250.6",
+            "path": "65003 65001"
+          },
+          {
+            "prefix": "10.12.20.0/24",
+            "hop": "10.12.250.6",
+            "path": "65003 65001"
+          },
+          {
+            "prefix": "10.12.30.0/24",
+            "hop": "0.0.0.0",
+            "path": "65002"
+          },
+          {
+            "prefix": "10.12.40.0/24",
+            "hop": "0.0.0.0",
+            "path": "65002"
+          },
+          {
+            "prefix": "10.12.50.0/24",
+            "hop": "10.12.250.6",
+            "path": "65003"
+          },
+          {
+            "prefix": "10.12.60.0/24",
+            "hop": "10.12.250.6",
+            "path": "65003"
+          }
+        ],
+        "routes": [
+          [
+            "10.12.10.0/24",
+            "10.12.250.6"
+          ],
+          [
+            "10.12.20.0/24",
+            "10.12.250.6"
+          ],
+          [
+            "10.12.50.0/24",
+            "10.12.250.6"
+          ],
+          [
+            "10.12.60.0/24",
+            "10.12.250.6"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "fault",
+      "name": "eBGP peers, selected paths and installed routes",
+      "source": "R3",
+      "destination": "regional LANs",
+      "expectation": "four remote /24s, New York–London via Tokyo",
+      "actual": {
+        "summary": [
+          {
+            "neighbor": "10.12.250.5",
+            "as": "65002",
+            "stateOrReceived": "4"
+          },
+          {
+            "neighbor": "10.12.250.10",
+            "as": "65001",
+            "stateOrReceived": "4"
+          }
+        ],
+        "best": [
+          {
+            "prefix": "10.12.10.0/24",
+            "hop": "10.12.250.10",
+            "path": "65001"
+          },
+          {
+            "prefix": "10.12.20.0/24",
+            "hop": "10.12.250.10",
+            "path": "65001"
+          },
+          {
+            "prefix": "10.12.30.0/24",
+            "hop": "10.12.250.5",
+            "path": "65002"
+          },
+          {
+            "prefix": "10.12.40.0/24",
+            "hop": "10.12.250.5",
+            "path": "65002"
+          },
+          {
+            "prefix": "10.12.50.0/24",
+            "hop": "0.0.0.0",
+            "path": "65003"
+          },
+          {
+            "prefix": "10.12.60.0/24",
+            "hop": "0.0.0.0",
+            "path": "65003"
+          }
+        ],
+        "routes": [
+          [
+            "10.12.10.0/24",
+            "10.12.250.10"
+          ],
+          [
+            "10.12.20.0/24",
+            "10.12.250.10"
+          ],
+          [
+            "10.12.30.0/24",
+            "10.12.250.5"
+          ],
+          [
+            "10.12.40.0/24",
+            "10.12.250.5"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "fault",
+      "name": "ICMP",
+      "source": "PC1",
+      "destination": "10.12.40.10",
+      "expectation": "echo replies",
+      "actual": "PC1 → 10.12.40.10: CONNECTIVITY OK\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss),",
+      "pass": true
+    },
+    {
+      "phase": "fault",
+      "name": "HTTP",
+      "source": "PC1",
+      "destination": "http://10.12.40.10",
+      "expectation": "retrieve netlab-12-SRV2",
+      "actual": {
+        "url": "http://10.12.40.10",
+        "text": "netlab-12-SRV2",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "interface state",
+      "source": "R1",
+      "destination": "GigabitEthernet0/0",
+      "expectation": "up/up",
+      "actual": [
+        "GigabitEthernet0/0     10.12.250.1     YES manual up                    up "
+      ],
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "inventory and health",
+      "source": "PTBuilder",
+      "destination": "logical workspace",
+      "expectation": "exact models, cables and port pairs; no unexpected address drift, duplicate IPs or failed links",
+      "actual": {
+        "devices": 18,
+        "links": 18,
+        "implicitPowerDevices": 2,
+        "ignoredPowerObjects": [
+          "Power Distribution Device0",
+          "Power Distribution Device1"
+        ],
+        "matchedPortPairs": 18,
+        "addressDifferences": [],
+        "unnumbered": [],
+        "downLinks": [],
+        "duplicateIPs": {}
+      },
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "eBGP peers, selected paths and installed routes",
+      "source": "R1",
+      "destination": "regional LANs",
+      "expectation": "two peers, two local networks, four directly learned remote /24s",
+      "actual": {
+        "summary": [
+          {
+            "neighbor": "10.12.250.2",
+            "as": "65002",
+            "stateOrReceived": "4"
+          },
+          {
+            "neighbor": "10.12.250.9",
+            "as": "65003",
+            "stateOrReceived": "4"
+          }
+        ],
+        "best": [
+          {
+            "prefix": "10.12.10.0/24",
+            "hop": "0.0.0.0",
+            "path": "65001"
+          },
+          {
+            "prefix": "10.12.20.0/24",
+            "hop": "0.0.0.0",
+            "path": "65001"
+          },
+          {
+            "prefix": "10.12.30.0/24",
+            "hop": "10.12.250.2",
+            "path": "65002"
+          },
+          {
+            "prefix": "10.12.40.0/24",
+            "hop": "10.12.250.2",
+            "path": "65002"
+          },
+          {
+            "prefix": "10.12.50.0/24",
+            "hop": "10.12.250.9",
+            "path": "65003"
+          },
+          {
+            "prefix": "10.12.60.0/24",
+            "hop": "10.12.250.9",
+            "path": "65003"
+          }
+        ],
+        "routes": [
+          [
+            "10.12.30.0/24",
+            "10.12.250.2"
+          ],
+          [
+            "10.12.40.0/24",
+            "10.12.250.2"
+          ],
+          [
+            "10.12.50.0/24",
+            "10.12.250.9"
+          ],
+          [
+            "10.12.60.0/24",
+            "10.12.250.9"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "eBGP peers, selected paths and installed routes",
+      "source": "R2",
+      "destination": "regional LANs",
+      "expectation": "two peers, two local networks, four directly learned remote /24s",
+      "actual": {
+        "summary": [
+          {
+            "neighbor": "10.12.250.1",
+            "as": "65001",
+            "stateOrReceived": "4"
+          },
+          {
+            "neighbor": "10.12.250.6",
+            "as": "65003",
+            "stateOrReceived": "4"
+          }
+        ],
+        "best": [
+          {
+            "prefix": "10.12.10.0/24",
+            "hop": "10.12.250.1",
+            "path": "65001"
+          },
+          {
+            "prefix": "10.12.20.0/24",
+            "hop": "10.12.250.1",
+            "path": "65001"
+          },
+          {
+            "prefix": "10.12.30.0/24",
+            "hop": "0.0.0.0",
+            "path": "65002"
+          },
+          {
+            "prefix": "10.12.40.0/24",
+            "hop": "0.0.0.0",
+            "path": "65002"
+          },
+          {
+            "prefix": "10.12.50.0/24",
+            "hop": "10.12.250.6",
+            "path": "65003"
+          },
+          {
+            "prefix": "10.12.60.0/24",
+            "hop": "10.12.250.6",
+            "path": "65003"
+          }
+        ],
+        "routes": [
+          [
+            "10.12.10.0/24",
+            "10.12.250.1"
+          ],
+          [
+            "10.12.20.0/24",
+            "10.12.250.1"
+          ],
+          [
+            "10.12.50.0/24",
+            "10.12.250.6"
+          ],
+          [
+            "10.12.60.0/24",
+            "10.12.250.6"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "eBGP peers, selected paths and installed routes",
+      "source": "R3",
+      "destination": "regional LANs",
+      "expectation": "two peers, two local networks, four directly learned remote /24s",
+      "actual": {
+        "summary": [
+          {
+            "neighbor": "10.12.250.5",
+            "as": "65002",
+            "stateOrReceived": "4"
+          },
+          {
+            "neighbor": "10.12.250.10",
+            "as": "65001",
+            "stateOrReceived": "4"
+          }
+        ],
+        "best": [
+          {
+            "prefix": "10.12.10.0/24",
+            "hop": "10.12.250.10",
+            "path": "65001"
+          },
+          {
+            "prefix": "10.12.20.0/24",
+            "hop": "10.12.250.10",
+            "path": "65001"
+          },
+          {
+            "prefix": "10.12.30.0/24",
+            "hop": "10.12.250.5",
+            "path": "65002"
+          },
+          {
+            "prefix": "10.12.40.0/24",
+            "hop": "10.12.250.5",
+            "path": "65002"
+          },
+          {
+            "prefix": "10.12.50.0/24",
+            "hop": "0.0.0.0",
+            "path": "65003"
+          },
+          {
+            "prefix": "10.12.60.0/24",
+            "hop": "0.0.0.0",
+            "path": "65003"
+          }
+        ],
+        "routes": [
+          [
+            "10.12.10.0/24",
+            "10.12.250.10"
+          ],
+          [
+            "10.12.20.0/24",
+            "10.12.250.10"
+          ],
+          [
+            "10.12.30.0/24",
+            "10.12.250.5"
+          ],
+          [
+            "10.12.40.0/24",
+            "10.12.250.5"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "selected routes",
+      "source": "R4",
+      "destination": "IPv4 RIB",
+      "expectation": [
+        {
+          "prefix": "0.0.0.0/0",
+          "next_hop": "10.12.250.13"
+        }
+      ],
+      "actual": [
+        {
+          "prefix": "0.0.0.0/0",
+          "protocol": "S",
+          "protocol_name": "static",
+          "next_hop": "10.12.250.13",
+          "interface": null,
+          "admin_distance": 1,
+          "metric": 0
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "selected routes",
+      "source": "R5",
+      "destination": "IPv4 RIB",
+      "expectation": [
+        {
+          "prefix": "0.0.0.0/0",
+          "next_hop": "10.12.250.17"
+        }
+      ],
+      "actual": [
+        {
+          "prefix": "0.0.0.0/0",
+          "protocol": "S",
+          "protocol_name": "static",
+          "next_hop": "10.12.250.17",
+          "interface": null,
+          "admin_distance": 1,
+          "metric": 0
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "selected routes",
+      "source": "R6",
+      "destination": "IPv4 RIB",
+      "expectation": [
+        {
+          "prefix": "0.0.0.0/0",
+          "next_hop": "10.12.250.21"
+        }
+      ],
+      "actual": [
+        {
+          "prefix": "0.0.0.0/0",
+          "protocol": "S",
+          "protocol_name": "static",
+          "next_hop": "10.12.250.21",
+          "interface": null,
+          "admin_distance": 1,
+          "metric": 0
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "ICMP",
+      "source": "PC1",
+      "destination": "10.12.40.10",
+      "expectation": "echo replies",
+      "actual": "PC1 → 10.12.40.10: CONNECTIVITY OK\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss),",
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "HTTP",
+      "source": "PC1",
+      "destination": "http://10.12.40.10",
+      "expectation": "retrieve netlab-12-SRV2",
+      "actual": {
+        "url": "http://10.12.40.10",
+        "text": "netlab-12-SRV2",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "ICMP",
+      "source": "PC2",
+      "destination": "10.12.60.10",
+      "expectation": "echo replies",
+      "actual": "PC2 → 10.12.60.10: CONNECTIVITY OK\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss),",
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "HTTP",
+      "source": "PC2",
+      "destination": "http://10.12.60.10",
+      "expectation": "retrieve netlab-12-SRV3",
+      "actual": {
+        "url": "http://10.12.60.10",
+        "text": "netlab-12-SRV3",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "ICMP",
+      "source": "PC3",
+      "destination": "10.12.20.10",
+      "expectation": "echo replies",
+      "actual": "PC3 → 10.12.20.10: CONNECTIVITY OK\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss),",
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "HTTP",
+      "source": "PC3",
+      "destination": "http://10.12.20.10",
+      "expectation": "retrieve netlab-12-SRV1",
+      "actual": {
+        "url": "http://10.12.20.10",
+        "text": "netlab-12-SRV1",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "restored",
+      "name": "startup configuration",
+      "source": "IOS",
+      "destination": "NVRAM",
+      "expectation": "all routers and switches confirm write memory",
+      "actual": [
+        [
+          "R1",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ],
+        [
+          "R2",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ],
+        [
+          "R3",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ],
+        [
+          "R4",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ],
+        [
+          "R5",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ],
+        [
+          "R6",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ],
+        [
+          "SW1",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ],
+        [
+          "SW2",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ],
+        [
+          "SW3",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ],
+        [
+          "SW4",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ],
+        [
+          "SW5",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ],
+        [
+          "SW6",
+          [
+            "Building configuration...",
+            "[OK]"
+          ]
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "inventory and health",
+      "source": "PTBuilder",
+      "destination": "logical workspace",
+      "expectation": "exact models, cables and port pairs; no unexpected address drift, duplicate IPs or failed links",
+      "actual": {
+        "devices": 18,
+        "links": 18,
+        "implicitPowerDevices": 2,
+        "ignoredPowerObjects": [
+          "Power Distribution Device0",
+          "Power Distribution Device1"
+        ],
+        "matchedPortPairs": 18,
+        "addressDifferences": [],
+        "unnumbered": [],
+        "downLinks": [],
+        "duplicateIPs": {}
+      },
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "eBGP peers, selected paths and installed routes",
+      "source": "R1",
+      "destination": "regional LANs",
+      "expectation": "two peers, two local networks, four directly learned remote /24s",
+      "actual": {
+        "summary": [
+          {
+            "neighbor": "10.12.250.2",
+            "as": "65002",
+            "stateOrReceived": "4"
+          },
+          {
+            "neighbor": "10.12.250.9",
+            "as": "65003",
+            "stateOrReceived": "4"
+          }
+        ],
+        "best": [
+          {
+            "prefix": "10.12.10.0/24",
+            "hop": "0.0.0.0",
+            "path": "65001"
+          },
+          {
+            "prefix": "10.12.20.0/24",
+            "hop": "0.0.0.0",
+            "path": "65001"
+          },
+          {
+            "prefix": "10.12.30.0/24",
+            "hop": "10.12.250.2",
+            "path": "65002"
+          },
+          {
+            "prefix": "10.12.40.0/24",
+            "hop": "10.12.250.2",
+            "path": "65002"
+          },
+          {
+            "prefix": "10.12.50.0/24",
+            "hop": "10.12.250.9",
+            "path": "65003"
+          },
+          {
+            "prefix": "10.12.60.0/24",
+            "hop": "10.12.250.9",
+            "path": "65003"
+          }
+        ],
+        "routes": [
+          [
+            "10.12.30.0/24",
+            "10.12.250.2"
+          ],
+          [
+            "10.12.40.0/24",
+            "10.12.250.2"
+          ],
+          [
+            "10.12.50.0/24",
+            "10.12.250.9"
+          ],
+          [
+            "10.12.60.0/24",
+            "10.12.250.9"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "eBGP peers, selected paths and installed routes",
+      "source": "R2",
+      "destination": "regional LANs",
+      "expectation": "two peers, two local networks, four directly learned remote /24s",
+      "actual": {
+        "summary": [
+          {
+            "neighbor": "10.12.250.1",
+            "as": "65001",
+            "stateOrReceived": "4"
+          },
+          {
+            "neighbor": "10.12.250.6",
+            "as": "65003",
+            "stateOrReceived": "4"
+          }
+        ],
+        "best": [
+          {
+            "prefix": "10.12.10.0/24",
+            "hop": "10.12.250.1",
+            "path": "65001"
+          },
+          {
+            "prefix": "10.12.20.0/24",
+            "hop": "10.12.250.1",
+            "path": "65001"
+          },
+          {
+            "prefix": "10.12.30.0/24",
+            "hop": "0.0.0.0",
+            "path": "65002"
+          },
+          {
+            "prefix": "10.12.40.0/24",
+            "hop": "0.0.0.0",
+            "path": "65002"
+          },
+          {
+            "prefix": "10.12.50.0/24",
+            "hop": "10.12.250.6",
+            "path": "65003"
+          },
+          {
+            "prefix": "10.12.60.0/24",
+            "hop": "10.12.250.6",
+            "path": "65003"
+          }
+        ],
+        "routes": [
+          [
+            "10.12.10.0/24",
+            "10.12.250.1"
+          ],
+          [
+            "10.12.20.0/24",
+            "10.12.250.1"
+          ],
+          [
+            "10.12.50.0/24",
+            "10.12.250.6"
+          ],
+          [
+            "10.12.60.0/24",
+            "10.12.250.6"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "eBGP peers, selected paths and installed routes",
+      "source": "R3",
+      "destination": "regional LANs",
+      "expectation": "two peers, two local networks, four directly learned remote /24s",
+      "actual": {
+        "summary": [
+          {
+            "neighbor": "10.12.250.5",
+            "as": "65002",
+            "stateOrReceived": "4"
+          },
+          {
+            "neighbor": "10.12.250.10",
+            "as": "65001",
+            "stateOrReceived": "4"
+          }
+        ],
+        "best": [
+          {
+            "prefix": "10.12.10.0/24",
+            "hop": "10.12.250.10",
+            "path": "65001"
+          },
+          {
+            "prefix": "10.12.20.0/24",
+            "hop": "10.12.250.10",
+            "path": "65001"
+          },
+          {
+            "prefix": "10.12.30.0/24",
+            "hop": "10.12.250.5",
+            "path": "65002"
+          },
+          {
+            "prefix": "10.12.40.0/24",
+            "hop": "10.12.250.5",
+            "path": "65002"
+          },
+          {
+            "prefix": "10.12.50.0/24",
+            "hop": "0.0.0.0",
+            "path": "65003"
+          },
+          {
+            "prefix": "10.12.60.0/24",
+            "hop": "0.0.0.0",
+            "path": "65003"
+          }
+        ],
+        "routes": [
+          [
+            "10.12.10.0/24",
+            "10.12.250.10"
+          ],
+          [
+            "10.12.20.0/24",
+            "10.12.250.10"
+          ],
+          [
+            "10.12.30.0/24",
+            "10.12.250.5"
+          ],
+          [
+            "10.12.40.0/24",
+            "10.12.250.5"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "selected routes",
+      "source": "R4",
+      "destination": "IPv4 RIB",
+      "expectation": [
+        {
+          "prefix": "0.0.0.0/0",
+          "next_hop": "10.12.250.13"
+        }
+      ],
+      "actual": [
+        {
+          "prefix": "0.0.0.0/0",
+          "protocol": "S",
+          "protocol_name": "static",
+          "next_hop": "10.12.250.13",
+          "interface": null,
+          "admin_distance": 1,
+          "metric": 0
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "selected routes",
+      "source": "R5",
+      "destination": "IPv4 RIB",
+      "expectation": [
+        {
+          "prefix": "0.0.0.0/0",
+          "next_hop": "10.12.250.17"
+        }
+      ],
+      "actual": [
+        {
+          "prefix": "0.0.0.0/0",
+          "protocol": "S",
+          "protocol_name": "static",
+          "next_hop": "10.12.250.17",
+          "interface": null,
+          "admin_distance": 1,
+          "metric": 0
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "selected routes",
+      "source": "R6",
+      "destination": "IPv4 RIB",
+      "expectation": [
+        {
+          "prefix": "0.0.0.0/0",
+          "next_hop": "10.12.250.21"
+        }
+      ],
+      "actual": [
+        {
+          "prefix": "0.0.0.0/0",
+          "protocol": "S",
+          "protocol_name": "static",
+          "next_hop": "10.12.250.21",
+          "interface": null,
+          "admin_distance": 1,
+          "metric": 0
+        }
+      ],
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "ICMP",
+      "source": "PC1",
+      "destination": "10.12.40.10",
+      "expectation": "echo replies",
+      "actual": "PC1 → 10.12.40.10: CONNECTIVITY OK\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss),",
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "HTTP",
+      "source": "PC1",
+      "destination": "http://10.12.40.10",
+      "expectation": "retrieve netlab-12-SRV2",
+      "actual": {
+        "url": "http://10.12.40.10",
+        "text": "netlab-12-SRV2",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "ICMP",
+      "source": "PC2",
+      "destination": "10.12.60.10",
+      "expectation": "echo replies",
+      "actual": "PC2 → 10.12.60.10: CONNECTIVITY OK\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss),",
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "HTTP",
+      "source": "PC2",
+      "destination": "http://10.12.60.10",
+      "expectation": "retrieve netlab-12-SRV3",
+      "actual": {
+        "url": "http://10.12.60.10",
+        "text": "netlab-12-SRV3",
+        "html_bytes": 40
+      },
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "ICMP",
+      "source": "PC3",
+      "destination": "10.12.20.10",
+      "expectation": "echo replies",
+      "actual": "PC3 → 10.12.20.10: CONNECTIVITY OK\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss),",
+      "pass": true
+    },
+    {
+      "phase": "reopened",
+      "name": "HTTP",
+      "source": "PC3",
+      "destination": "http://10.12.20.10",
+      "expectation": "retrieve netlab-12-SRV1",
+      "actual": {
+        "url": "http://10.12.20.10",
+        "text": "netlab-12-SRV1",
+        "html_bytes": 40
+      },
+      "pass": true
+    }
+  ]
+}

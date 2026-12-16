@@ -1,0 +1,549 @@
+{% set lan0 = lan[intent.lan_ids[0] | string] %}
+{% set lan1 = lan[intent.lan_ids[1] | string] %}
+{% set lan2 = lan[intent.lan_ids[2] | string] %}
+{% set lan3 = lan[intent.lan_ids[3] | string] %}
+{% set lan4 = lan[intent.lan_ids[4] | string] %}
+{% set lan5 = lan[intent.lan_ids[5] | string] %}
+{
+  "name": "netlab-12",
+  "devices": [
+    {
+      "name": "R1",
+      "model": "2911",
+      "category": "router",
+      "role": "core_router",
+      "x": 340,
+      "y": 65,
+      "interfaces": {
+        "GigabitEthernet0/0": {{ (wan[0].host['1'] ~ '/' ~ wan[0].bits) | to_json }},
+        "GigabitEthernet0/1": {{ (wan[2].host['2'] ~ '/' ~ wan[2].bits) | to_json }},
+        "GigabitEthernet0/2": {{ (wan[3].host['1'] ~ '/' ~ wan[3].bits) | to_json }}
+      },
+      "gateway": "",
+      "interfaces_v6": {},
+      "gateway_v6": "",
+      "vlan": 0,
+      "wireless": false,
+      "ap": ""
+    },
+    {
+      "name": "R2",
+      "model": "2911",
+      "category": "router",
+      "role": "core_router",
+      "x": 935,
+      "y": 160,
+      "interfaces": {
+        "GigabitEthernet0/0": {{ (wan[0].host['2'] ~ '/' ~ wan[0].bits) | to_json }},
+        "GigabitEthernet0/1": {{ (wan[1].host['1'] ~ '/' ~ wan[1].bits) | to_json }},
+        "GigabitEthernet0/2": {{ (wan[4].host['1'] ~ '/' ~ wan[4].bits) | to_json }}
+      },
+      "gateway": "",
+      "interfaces_v6": {},
+      "gateway_v6": "",
+      "vlan": 0,
+      "wireless": false,
+      "ap": ""
+    },
+    {
+      "name": "R3",
+      "model": "2911",
+      "category": "router",
+      "role": "core_router",
+      "x": 1530,
+      "y": 65,
+      "interfaces": {
+        "GigabitEthernet0/0": {{ (wan[1].host['2'] ~ '/' ~ wan[1].bits) | to_json }},
+        "GigabitEthernet0/1": {{ (wan[2].host['1'] ~ '/' ~ wan[2].bits) | to_json }},
+        "GigabitEthernet0/2": {{ (wan[5].host['1'] ~ '/' ~ wan[5].bits) | to_json }}
+      },
+      "gateway": "",
+      "interfaces_v6": {},
+      "gateway_v6": "",
+      "vlan": 0,
+      "wireless": false,
+      "ap": ""
+    },
+    {
+      "name": "R4",
+      "model": "2911",
+      "category": "router",
+      "role": "core_router",
+      "x": 340,
+      "y": 290,
+      "interfaces": {
+        "GigabitEthernet0/0": {{ (wan[3].host['2'] ~ '/' ~ wan[3].bits) | to_json }},
+        "GigabitEthernet0/1": {{ (lan0.host['1'] ~ '/' ~ lan0.bits) | to_json }},
+        "GigabitEthernet0/2": {{ (lan1.host['1'] ~ '/' ~ lan1.bits) | to_json }}
+      },
+      "gateway": "",
+      "interfaces_v6": {},
+      "gateway_v6": "",
+      "vlan": 0,
+      "wireless": false,
+      "ap": ""
+    },
+    {
+      "name": "SW1",
+      "model": "2960-24TT",
+      "category": "switch",
+      "role": "access_switch",
+      "x": 195,
+      "y": 420,
+      "interfaces": {},
+      "gateway": "",
+      "interfaces_v6": {},
+      "gateway_v6": "",
+      "vlan": 0,
+      "wireless": false,
+      "ap": ""
+    },
+    {
+      "name": "PC1",
+      "model": "PC-PT",
+      "category": "pc",
+      "role": "end_host",
+      "x": 195,
+      "y": 570,
+      "interfaces": {
+        "FastEthernet0": {{ (lan0.host['11'] ~ '/' ~ lan0.bits) | to_json }}
+      },
+      "gateway": {{ (lan0.host['1']) | to_json }},
+      "interfaces_v6": {},
+      "gateway_v6": "",
+      "vlan": 0,
+      "wireless": false,
+      "ap": ""
+    },
+    {
+      "name": "SW2",
+      "model": "2960-24TT",
+      "category": "switch",
+      "role": "access_switch",
+      "x": 485,
+      "y": 420,
+      "interfaces": {},
+      "gateway": "",
+      "interfaces_v6": {},
+      "gateway_v6": "",
+      "vlan": 0,
+      "wireless": false,
+      "ap": ""
+    },
+    {
+      "name": "SRV1",
+      "model": "Server-PT",
+      "category": "server",
+      "role": "server_host",
+      "x": 485,
+      "y": 570,
+      "interfaces": {
+        "FastEthernet0": {{ (lan1.host['10'] ~ '/' ~ lan1.bits) | to_json }}
+      },
+      "gateway": {{ (lan1.host['1']) | to_json }},
+      "interfaces_v6": {},
+      "gateway_v6": "",
+      "vlan": 0,
+      "wireless": false,
+      "ap": ""
+    },
+    {
+      "name": "R5",
+      "model": "2911",
+      "category": "router",
+      "role": "core_router",
+      "x": 935,
+      "y": 290,
+      "interfaces": {
+        "GigabitEthernet0/0": {{ (wan[4].host['2'] ~ '/' ~ wan[4].bits) | to_json }},
+        "GigabitEthernet0/1": {{ (lan2.host['1'] ~ '/' ~ lan2.bits) | to_json }},
+        "GigabitEthernet0/2": {{ (lan3.host['1'] ~ '/' ~ lan3.bits) | to_json }}
+      },
+      "gateway": "",
+      "interfaces_v6": {},
+      "gateway_v6": "",
+      "vlan": 0,
+      "wireless": false,
+      "ap": ""
+    },
+    {
+      "name": "SW3",
+      "model": "2960-24TT",
+      "category": "switch",
+      "role": "access_switch",
+      "x": 790,
+      "y": 420,
+      "interfaces": {},
+      "gateway": "",
+      "interfaces_v6": {},
+      "gateway_v6": "",
+      "vlan": 0,
+      "wireless": false,
+      "ap": ""
+    },
+    {
+      "name": "PC2",
+      "model": "PC-PT",
+      "category": "pc",
+      "role": "end_host",
+      "x": 790,
+      "y": 570,
+      "interfaces": {
+        "FastEthernet0": {{ (lan2.host['11'] ~ '/' ~ lan2.bits) | to_json }}
+      },
+      "gateway": {{ (lan2.host['1']) | to_json }},
+      "interfaces_v6": {},
+      "gateway_v6": "",
+      "vlan": 0,
+      "wireless": false,
+      "ap": ""
+    },
+    {
+      "name": "SW4",
+      "model": "2960-24TT",
+      "category": "switch",
+      "role": "access_switch",
+      "x": 1080,
+      "y": 420,
+      "interfaces": {},
+      "gateway": "",
+      "interfaces_v6": {},
+      "gateway_v6": "",
+      "vlan": 0,
+      "wireless": false,
+      "ap": ""
+    },
+    {
+      "name": "SRV2",
+      "model": "Server-PT",
+      "category": "server",
+      "role": "server_host",
+      "x": 1080,
+      "y": 570,
+      "interfaces": {
+        "FastEthernet0": {{ (lan3.host['10'] ~ '/' ~ lan3.bits) | to_json }}
+      },
+      "gateway": {{ (lan3.host['1']) | to_json }},
+      "interfaces_v6": {},
+      "gateway_v6": "",
+      "vlan": 0,
+      "wireless": false,
+      "ap": ""
+    },
+    {
+      "name": "R6",
+      "model": "2911",
+      "category": "router",
+      "role": "core_router",
+      "x": 1530,
+      "y": 290,
+      "interfaces": {
+        "GigabitEthernet0/0": {{ (wan[5].host['2'] ~ '/' ~ wan[5].bits) | to_json }},
+        "GigabitEthernet0/1": {{ (lan4.host['1'] ~ '/' ~ lan4.bits) | to_json }},
+        "GigabitEthernet0/2": {{ (lan5.host['1'] ~ '/' ~ lan5.bits) | to_json }}
+      },
+      "gateway": "",
+      "interfaces_v6": {},
+      "gateway_v6": "",
+      "vlan": 0,
+      "wireless": false,
+      "ap": ""
+    },
+    {
+      "name": "SW5",
+      "model": "2960-24TT",
+      "category": "switch",
+      "role": "access_switch",
+      "x": 1385,
+      "y": 420,
+      "interfaces": {},
+      "gateway": "",
+      "interfaces_v6": {},
+      "gateway_v6": "",
+      "vlan": 0,
+      "wireless": false,
+      "ap": ""
+    },
+    {
+      "name": "PC3",
+      "model": "PC-PT",
+      "category": "pc",
+      "role": "end_host",
+      "x": 1385,
+      "y": 570,
+      "interfaces": {
+        "FastEthernet0": {{ (lan4.host['11'] ~ '/' ~ lan4.bits) | to_json }}
+      },
+      "gateway": {{ (lan4.host['1']) | to_json }},
+      "interfaces_v6": {},
+      "gateway_v6": "",
+      "vlan": 0,
+      "wireless": false,
+      "ap": ""
+    },
+    {
+      "name": "SW6",
+      "model": "2960-24TT",
+      "category": "switch",
+      "role": "access_switch",
+      "x": 1675,
+      "y": 420,
+      "interfaces": {},
+      "gateway": "",
+      "interfaces_v6": {},
+      "gateway_v6": "",
+      "vlan": 0,
+      "wireless": false,
+      "ap": ""
+    },
+    {
+      "name": "SRV3",
+      "model": "Server-PT",
+      "category": "server",
+      "role": "server_host",
+      "x": 1675,
+      "y": 570,
+      "interfaces": {
+        "FastEthernet0": {{ (lan5.host['10'] ~ '/' ~ lan5.bits) | to_json }}
+      },
+      "gateway": {{ (lan5.host['1']) | to_json }},
+      "interfaces_v6": {},
+      "gateway_v6": "",
+      "vlan": 0,
+      "wireless": false,
+      "ap": ""
+    }
+  ],
+  "modules": [],
+  "links": [
+    {
+      "device_a": "R1",
+      "port_a": "GigabitEthernet0/0",
+      "device_b": "R2",
+      "port_b": "GigabitEthernet0/0",
+      "cable": "cross"
+    },
+    {
+      "device_a": "R2",
+      "port_a": "GigabitEthernet0/1",
+      "device_b": "R3",
+      "port_b": "GigabitEthernet0/0",
+      "cable": "cross"
+    },
+    {
+      "device_a": "R3",
+      "port_a": "GigabitEthernet0/1",
+      "device_b": "R1",
+      "port_b": "GigabitEthernet0/1",
+      "cable": "cross"
+    },
+    {
+      "device_a": "R1",
+      "port_a": "GigabitEthernet0/2",
+      "device_b": "R4",
+      "port_b": "GigabitEthernet0/0",
+      "cable": "cross"
+    },
+    {
+      "device_a": "R4",
+      "port_a": "GigabitEthernet0/1",
+      "device_b": "SW1",
+      "port_b": "GigabitEthernet0/1",
+      "cable": "straight"
+    },
+    {
+      "device_a": "SW1",
+      "port_a": "FastEthernet0/1",
+      "device_b": "PC1",
+      "port_b": "FastEthernet0",
+      "cable": "straight"
+    },
+    {
+      "device_a": "R4",
+      "port_a": "GigabitEthernet0/2",
+      "device_b": "SW2",
+      "port_b": "GigabitEthernet0/1",
+      "cable": "straight"
+    },
+    {
+      "device_a": "SW2",
+      "port_a": "FastEthernet0/1",
+      "device_b": "SRV1",
+      "port_b": "FastEthernet0",
+      "cable": "straight"
+    },
+    {
+      "device_a": "R2",
+      "port_a": "GigabitEthernet0/2",
+      "device_b": "R5",
+      "port_b": "GigabitEthernet0/0",
+      "cable": "cross"
+    },
+    {
+      "device_a": "R5",
+      "port_a": "GigabitEthernet0/1",
+      "device_b": "SW3",
+      "port_b": "GigabitEthernet0/1",
+      "cable": "straight"
+    },
+    {
+      "device_a": "SW3",
+      "port_a": "FastEthernet0/1",
+      "device_b": "PC2",
+      "port_b": "FastEthernet0",
+      "cable": "straight"
+    },
+    {
+      "device_a": "R5",
+      "port_a": "GigabitEthernet0/2",
+      "device_b": "SW4",
+      "port_b": "GigabitEthernet0/1",
+      "cable": "straight"
+    },
+    {
+      "device_a": "SW4",
+      "port_a": "FastEthernet0/1",
+      "device_b": "SRV2",
+      "port_b": "FastEthernet0",
+      "cable": "straight"
+    },
+    {
+      "device_a": "R3",
+      "port_a": "GigabitEthernet0/2",
+      "device_b": "R6",
+      "port_b": "GigabitEthernet0/0",
+      "cable": "cross"
+    },
+    {
+      "device_a": "R6",
+      "port_a": "GigabitEthernet0/1",
+      "device_b": "SW5",
+      "port_b": "GigabitEthernet0/1",
+      "cable": "straight"
+    },
+    {
+      "device_a": "SW5",
+      "port_a": "FastEthernet0/1",
+      "device_b": "PC3",
+      "port_b": "FastEthernet0",
+      "cable": "straight"
+    },
+    {
+      "device_a": "R6",
+      "port_a": "GigabitEthernet0/2",
+      "device_b": "SW6",
+      "port_b": "GigabitEthernet0/1",
+      "cable": "straight"
+    },
+    {
+      "device_a": "SW6",
+      "port_a": "FastEthernet0/1",
+      "device_b": "SRV3",
+      "port_b": "FastEthernet0",
+      "cable": "straight"
+    }
+  ],
+  "dhcp_pools": [],
+  "static_routes": [
+    {
+      "router": "R4",
+      "destination": {{ (default_route.network) | to_json }},
+      "mask": {{ (default_route.mask) | to_json }},
+      "next_hop": {{ (wan[3].host['1']) | to_json }},
+      "admin_distance": 1
+    },
+    {
+      "router": "R1",
+      "destination": {{ (lan0.network) | to_json }},
+      "mask": {{ (lan0.mask) | to_json }},
+      "next_hop": {{ (wan[3].host['2']) | to_json }},
+      "admin_distance": 1
+    },
+    {
+      "router": "R1",
+      "destination": {{ (lan1.network) | to_json }},
+      "mask": {{ (lan1.mask) | to_json }},
+      "next_hop": {{ (wan[3].host['2']) | to_json }},
+      "admin_distance": 1
+    },
+    {
+      "router": "R5",
+      "destination": {{ (default_route.network) | to_json }},
+      "mask": {{ (default_route.mask) | to_json }},
+      "next_hop": {{ (wan[4].host['1']) | to_json }},
+      "admin_distance": 1
+    },
+    {
+      "router": "R2",
+      "destination": {{ (lan2.network) | to_json }},
+      "mask": {{ (lan2.mask) | to_json }},
+      "next_hop": {{ (wan[4].host['2']) | to_json }},
+      "admin_distance": 1
+    },
+    {
+      "router": "R2",
+      "destination": {{ (lan3.network) | to_json }},
+      "mask": {{ (lan3.mask) | to_json }},
+      "next_hop": {{ (wan[4].host['2']) | to_json }},
+      "admin_distance": 1
+    },
+    {
+      "router": "R6",
+      "destination": {{ (default_route.network) | to_json }},
+      "mask": {{ (default_route.mask) | to_json }},
+      "next_hop": {{ (wan[5].host['1']) | to_json }},
+      "admin_distance": 1
+    },
+    {
+      "router": "R3",
+      "destination": {{ (lan4.network) | to_json }},
+      "mask": {{ (lan4.mask) | to_json }},
+      "next_hop": {{ (wan[5].host['2']) | to_json }},
+      "admin_distance": 1
+    },
+    {
+      "router": "R3",
+      "destination": {{ (lan5.network) | to_json }},
+      "mask": {{ (lan5.mask) | to_json }},
+      "next_hop": {{ (wan[5].host['2']) | to_json }},
+      "admin_distance": 1
+    }
+  ],
+  "ospf_configs": [],
+  "rip_configs": [],
+  "eigrp_configs": [],
+  "vlans": [],
+  "access_ports": [],
+  "trunks": [],
+  "subinterfaces": [],
+  "validations": [],
+  "dual_stack": false,
+  "extra_cli": {
+    "R1": [
+      {{ ('router bgp ' ~ intent.asns.R1) | to_json }},
+      {{ ('neighbor ' ~ wan[0].host['2'] ~ ' remote-as ' ~ intent.asns.R2) | to_json }},
+      {{ ('neighbor ' ~ wan[2].host['1'] ~ ' remote-as ' ~ intent.asns.R3) | to_json }},
+      {{ ('network ' ~ lan0.network ~ ' mask ' ~ lan0.mask) | to_json }},
+      {{ ('network ' ~ lan1.network ~ ' mask ' ~ lan1.mask) | to_json }},
+      "exit"
+    ],
+    "R2": [
+      {{ ('router bgp ' ~ intent.asns.R2) | to_json }},
+      {{ ('neighbor ' ~ wan[0].host['1'] ~ ' remote-as ' ~ intent.asns.R1) | to_json }},
+      {{ ('neighbor ' ~ wan[1].host['2'] ~ ' remote-as ' ~ intent.asns.R3) | to_json }},
+      {{ ('network ' ~ lan2.network ~ ' mask ' ~ lan2.mask) | to_json }},
+      {{ ('network ' ~ lan3.network ~ ' mask ' ~ lan3.mask) | to_json }},
+      "exit"
+    ],
+    "R3": [
+      {{ ('router bgp ' ~ intent.asns.R3) | to_json }},
+      {{ ('neighbor ' ~ wan[1].host['1'] ~ ' remote-as ' ~ intent.asns.R2) | to_json }},
+      {{ ('neighbor ' ~ wan[2].host['2'] ~ ' remote-as ' ~ intent.asns.R1) | to_json }},
+      {{ ('network ' ~ lan4.network ~ ' mask ' ~ lan4.mask) | to_json }},
+      {{ ('network ' ~ lan5.network ~ ' mask ' ~ lan5.mask) | to_json }},
+      "exit"
+    ]
+  },
+  "errors": [],
+  "warnings": []
+}
